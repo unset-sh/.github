@@ -25,6 +25,65 @@
   "licenceRule": "Licence is set per repository (Alex, 2026-11-21). Product repositories are AGPL-3.0-only and take no outside code for now. Work meant to be copied stays permissive: the profile-recipes recipes are CC0-1.0 and the lexicon schemas are MIT, and those two take outside work with a DCO sign-off only. Third-party work keeps its own licence. There is no contributor agreement.",
   "repos": [
     {
+      "name": "unset",
+      "status": "pending",
+      "visibility": "public",
+      "group": "product",
+      "tagline": "The Unset product: web, server, worker and shared packages in one workspace.",
+      "summary": "The product monorepo approved by Alex on 2026-11-24 (agent-kit org-0020). One Bun workspace holding apps/web, apps/api, apps/worker and packages/* (access, db, brand, rendering). web, backend, rendering and brand move in with their history and are archived only on Alex's word.",
+      "owns": [
+        "apps/web: SvelteKit screens, SSR, web sessions and device-side integrations",
+        "apps/api: product operations, its Elysia API groups, Better Auth, migrations and AppView; also expired OAuth state housekeeping at startup and hourly UTC, the narrow exception accepted by Alex on 2026-11-27",
+        "apps/worker: every other background job (indexer, authorization sync), one entry and database role per job",
+        "packages/access: the OpenFGA model, its tests and the may() port; packages/db, brand (still published) and rendering",
+        "packages/lexicons: a pinned copy of the sh.unset.* lexicons the apps read and the types and validators generated from it",
+        "Each app's image build, pushed to ghcr.io/unset-sh/staging/<app>",
+        "deploy/ (org-0023): each service's compose file and settings under services/<name>/, each environment's services, image digests and secret references under environments/<env>/, rollout order and recovery"
+      ],
+      "notHere": [
+        {
+          "what": "PDS image packaging and customization",
+          "where": "pds"
+        },
+        {
+          "what": "Canonical shared protocol definitions",
+          "where": "lexicons"
+        },
+        {
+          "what": "Shared developer-tooling implementations",
+          "where": "tooling"
+        },
+        {
+          "what": "Assistant rules and organisation decisions",
+          "where": "agent-kit"
+        }
+      ],
+      "uses": [
+        {
+          "repo": "tooling",
+          "how": "the shared check, branch and PR policy at full commits"
+        },
+        {
+          "repo": "lexicons",
+          "how": "packages/lexicons copies the schemas it needs from main at a full commit with per-file hashes, and generates code from them"
+        },
+        {
+          "repo": "agent-kit",
+          "how": "the kit copy under .claude/, pinned by lock.json"
+        },
+        {
+          "repo": "pds",
+          "how": "planned: deploy/ runs the released PDS image by verified digest"
+        }
+      ],
+      "licence": {
+        "spdx": null,
+        "current": "AGPL-3.0-only first-party work; moved packages keep their licence lines",
+        "followsRule": true
+      },
+      "icon": "stack-2"
+    },
+    {
       "name": "web",
       "status": "active",
       "visibility": "public",
@@ -56,7 +115,7 @@
         },
         {
           "what": "Environment wiring and stack delivery",
-          "where": "deployment"
+          "where": "unset"
         }
       ],
       "uses": [
@@ -110,7 +169,7 @@
         },
         {
           "what": "Environment topology, bucket provisioning, selected images and stack rollout",
-          "where": "deployment"
+          "where": "unset"
         },
         {
           "what": "PDS image packaging and customization",
@@ -156,14 +215,9 @@
       "visibility": "public",
       "group": "product",
       "description": "Unset environment definitions, immutable release assembly and deployment orchestration",
-      "tagline": "Environment topology and stack releases.",
-      "summary": "The approved home for environment definitions and stack release assembly. The repository exists with an initial README and licence; detailed ownership setup is under review. No deployable stack, image selections, infrastructure configuration or rollout automation exists yet.",
-      "owns": [
-        "Environment topology, networks, volumes, bucket provisioning, configuration references and access policies",
-        "A versioned compatible set of producer-built immutable images and artifacts, not one combined services image",
-        "Rollout order, health verification, recorded deployed versions and recovery procedures",
-        "Execution of producer-owned migration contracts and separately operated services such as PDS and Tap when adopted"
-      ],
+      "tagline": "Superseded by deploy/ in unset; kept until Alex archives it.",
+      "summary": "Its job moved into unset-sh/unset as deploy/ (agent-kit org-0023, accepted 2026-11-25), started clean with nothing imported. This repository stays as it is until Alex archives it; its open pull requests are closed, not merged.",
+      "owns": [],
       "notHere": [
         {
           "what": "Application code, AppView/indexer behavior and database migration definitions",
@@ -182,28 +236,7 @@
           "where": "tooling"
         }
       ],
-      "uses": [
-        {
-          "repo": "backend",
-          "how": "planned deployment of released API, indexer and other independently privileged backend images"
-        },
-        {
-          "repo": "web",
-          "how": "planned deployment of the released web image"
-        },
-        {
-          "repo": "pds",
-          "how": "planned deployment of a maintained PDS image by verified digest"
-        },
-        {
-          "repo": "tooling",
-          "how": "planned shared deployment mechanisms; current tooling does not implement stack deployment"
-        },
-        {
-          "repo": "agent-kit",
-          "how": "bootstrap instructions reference a recorded full commit; installing the kit remains pending"
-        }
-      ],
+      "uses": [],
       "licence": {
         "spdx": "AGPL-3.0",
         "current": "AGPL-3.0-only first-party work; foundation only, no application code imported",
@@ -240,7 +273,7 @@
         },
         {
           "what": "Serving module files and their domain",
-          "where": "deployment"
+          "where": "unset"
         },
         {
           "what": "Colours, fonts and icons",
@@ -508,7 +541,7 @@
         },
         {
           "what": "The profile editor and its limits (limits.json here is a mirror)",
-          "where": "unset"
+          "where": "Undefined6799/unset"
         },
         {
           "what": "The documentation site's root configuration, navigation and layouts",
@@ -529,7 +562,7 @@
           "how": "record and object schemas copied byte-for-byte at a pinned commit"
         },
         {
-          "repo": "unset",
+          "repo": "Undefined6799/unset",
           "how": "editor limits and consumer rendering behavior checked against a pinned app commit"
         },
         {
@@ -639,7 +672,7 @@
       "notHere": [
         {
           "what": "PDS runtime topology, volumes and deployed image selection",
-          "where": "deployment"
+          "where": "unset"
         },
         {
           "what": "The privileged pds-admin process and application integration",
@@ -682,12 +715,12 @@
       "notHere": [
         {
           "what": "Any edit to a schema",
-          "where": "unset (shared/lexicons/schemas/); coordinate changes there and refresh the recorded snapshot manually"
+          "where": "Undefined6799/unset (shared/lexicons/schemas/); coordinate changes there and refresh the recorded snapshot manually"
         }
       ],
       "uses": [
         {
-          "repo": "unset",
+          "repo": "Undefined6799/unset",
           "how": "initial schemas copied from the merged application source at a recorded commit with per-file hashes; synchronization is manual and the proposed automatic mirror is not configured"
         },
         {
