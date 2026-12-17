@@ -26,16 +26,16 @@
   "repos": [
     {
       "name": "unset",
-      "status": "pending",
+      "status": "active",
       "visibility": "public",
       "group": "product",
       "tagline": "The Unset product: web, server, worker and shared packages in one workspace.",
-      "summary": "The product monorepo approved by Alex on 2026-11-24 (agent-kit org-0020). One Bun workspace holding apps/web, apps/api, apps/worker and packages/* (access, db, brand, rendering). web, backend, rendering and brand move in with their history and are archived only on Alex's word.",
+      "summary": "The active product monorepo: applications, shared packages and deploy/ in one Bun workspace. Rendering is maintained in packages/rendering; deployment configuration is maintained in deploy/. The former rendering and deployment repositories are archived.",
       "owns": [
         "apps/web: SvelteKit screens, SSR, web sessions and device-side integrations",
         "apps/api: product operations, its Elysia API groups, Better Auth, migrations and AppView; also expired OAuth state housekeeping at startup and hourly UTC, the narrow exception accepted by Alex on 2026-11-27",
-        "apps/worker: every other background job (indexer, authorization sync), one entry and database role per job",
-        "packages/access: the OpenFGA model, its tests and the may() port; packages/db, brand (still published) and rendering",
+        "Background processes and their runtime wiring within the product workspace",
+        "packages/authz: the OpenFGA model and may() port; shared packages include db, brand and rendering; brand is a private workspace package",
         "packages/lexicons: a pinned copy of the sh.unset.* lexicons the apps read and the types and validators generated from it",
         "Each app's image build, pushed to ghcr.io/unset-sh/staging/<app>",
         "deploy/ (org-0023): each service's compose file and settings under services/<name>/, each environment's services, image digests and secret references under environments/<env>/, rollout order and recovery"
@@ -81,7 +81,8 @@
         "current": "AGPL-3.0-only first-party work; moved packages keep their licence lines",
         "followsRule": true
       },
-      "icon": "stack-2"
+      "icon": "stack-2",
+      "description": "Privacy and ownership, made easy. Personal pages, content, and private conversations, with a mini-app hub in development."
     },
     {
       "name": "web",
@@ -211,29 +212,17 @@
     },
     {
       "name": "deployment",
-      "status": "active",
+      "status": "archived",
       "visibility": "public",
       "group": "product",
       "description": "Unset environment definitions, immutable release assembly and deployment orchestration",
-      "tagline": "Superseded by deploy/ in unset; kept until Alex archives it.",
-      "summary": "Its job moved into unset-sh/unset as deploy/ (agent-kit org-0023, accepted 2026-11-25), started clean with nothing imported. This repository stays as it is until Alex archives it; its open pull requests are closed, not merged.",
+      "tagline": "Archived; deployments are maintained in unset/deploy.",
+      "summary": "Archived by Alex on 2026-12-17. Current deployment definitions live in unset/deploy, which started independently rather than importing this stack. The retired local-stack and TLS helpers, RustFS branch and unmerged Rosetta documentation remain historical reference, not current operating instructions.",
       "owns": [],
       "notHere": [
         {
-          "what": "Application code, AppView/indexer behavior and database migration definitions",
-          "where": "backend"
-        },
-        {
-          "what": "Web code and web image builds",
-          "where": "web"
-        },
-        {
-          "what": "Maintained PDS image builds and customization",
-          "where": "pds"
-        },
-        {
-          "what": "Reusable CI and deployment execution mechanisms",
-          "where": "tooling"
+          "what": "Current service definitions, environment configuration and rollout guidance",
+          "where": "unset: deploy/"
         }
       ],
       "uses": [],
@@ -477,43 +466,22 @@
     },
     {
       "name": "rendering",
-      "status": "active",
+      "status": "archived",
       "group": "look",
       "description": "How unset.sh looks outside the app: preview images and embeds for profiles, posts and articles, rendered from supplied data",
-      "tagline": "Profile previews and rich embeds.",
-      "summary": "Templates and the one rendering path for preview images and embeds, with a gallery of hard cases. Ships @unset-sh/rendering on GitHub Packages; no running service.",
+      "tagline": "Archived; rendering now lives in unset/packages/rendering.",
+      "summary": "Archived by Alex on 2026-12-17 after comparison with unset/packages/rendering. Source, tests (relocated to src/), gallery fixtures and documentation are represented in the monorepo. This repository preserves the former standalone history; it no longer owns active product work.",
       "links": {
-        "package": "@unset-sh/rendering"
+        "docs": "https://github.com/unset-sh/unset/blob/staging/packages/rendering/README.md"
       },
-      "owns": [
-        "Templates for profile, post and article previews, one owner per template",
-        "Rendering supplied data into images and embeds",
-        "The gallery of hard cases each template must survive"
-      ],
+      "owns": [],
       "notHere": [
         {
-          "what": "Deciding what to show: data, visibility, URLs, caching, removal",
-          "where": "backend (after the application migration; currently the read-only source app)"
-        },
-        {
-          "what": "Colours, fonts and the mark",
-          "where": "brand"
-        },
-        {
-          "what": "A server or a queue that renders on request",
-          "where": "backend (after the application migration; currently the read-only source app)"
+          "what": "Maintained preview rendering, templates, gallery and tests",
+          "where": "unset: packages/rendering"
         }
       ],
-      "uses": [
-        {
-          "repo": "brand",
-          "how": "@unset-sh/brand at an exact version"
-        },
-        {
-          "repo": "tooling",
-          "how": "read-only branch-policy caller at an immutable tooling commit; staging check adoption is being rolled out separately from release and deployment"
-        }
-      ],
+      "uses": [],
       "licence": {
         "spdx": "AGPL-3.0",
         "current": "AGPL-3.0-only; third-party dependencies retain their own licences",

@@ -8,7 +8,7 @@ Find the right repository, trace its dependencies, and check what belongs there.
 
 [Repositories](#repositories) &nbsp;·&nbsp; [Dependencies](#dependencies) &nbsp;·&nbsp; [Ownership](#repository-boundaries) &nbsp;·&nbsp; [Licences](#licences)
 
-**15 repositories** &nbsp;·&nbsp; 14 active &nbsp;·&nbsp; 1 awaiting setup
+**15 repositories** &nbsp;·&nbsp; 13 active &nbsp;·&nbsp; 2 archived
 
 <sub>Active means the repository exists. It does not mean its product or integration is ready.</sub>
 
@@ -22,10 +22,10 @@ Choose a repository to jump to its ownership details.
 <td width="440" valign="top">
 <h3>The product</h3>
 <p>
-<a href="#repo-unset"><strong>unset</strong></a> &nbsp;<sub>Awaiting setup</sub><br>
+<a href="#repo-unset"><strong>unset</strong></a> &nbsp;<sub>Active</sub><br>
 <a href="#repo-web"><strong>web</strong></a> &nbsp;<sub>Active</sub><br>
 <a href="#repo-backend"><strong>backend</strong></a> &nbsp;<sub>Active</sub><br>
-<a href="#repo-deployment"><strong>deployment</strong></a> &nbsp;<sub>Active</sub><br>
+<a href="#repo-deployment"><strong>deployment</strong></a> &nbsp;<sub>Archived</sub><br>
 <a href="#repo-modules"><strong>modules</strong></a> &nbsp;<sub>Active</sub><br>
 <a href="#repo-undefined6799-unset"><strong>Undefined6799/unset</strong></a> &nbsp;<sub>Active</sub><br>
 <a href="#repo-pds"><strong>pds</strong></a> &nbsp;<sub>Active</sub>
@@ -35,7 +35,7 @@ Choose a repository to jump to its ownership details.
 <h3>Look and feel</h3>
 <p>
 <a href="#repo-brand"><strong>brand</strong></a> &nbsp;<sub>Active</sub><br>
-<a href="#repo-rendering"><strong>rendering</strong></a> &nbsp;<sub>Active</sub>
+<a href="#repo-rendering"><strong>rendering</strong></a> &nbsp;<sub>Archived</sub>
 </p>
 </td>
 </tr>
@@ -70,7 +70,7 @@ Arrows show recorded dependencies, including planned and conditional work. **A �
 
 ```mermaid
 flowchart TB
-  r_unset["unset (pending)"]
+  r_unset["unset"]
   r_web["web"]
   r_backend["backend"]
   r_modules["modules"]
@@ -101,8 +101,6 @@ flowchart TB
   r_agent_kit --> r_modules
   r_tooling --> r__github
   r_tooling --> r_brand
-  r_brand --> r_rendering
-  r_tooling --> r_rendering
   r_lexicons --> r_profile_recipes
   r_Undefined6799_unset --> r_profile_recipes
   r_tooling --> r_profile_recipes
@@ -118,11 +116,8 @@ flowchart TB
   r_tooling --> r_agent_kit
   classDef default fill:transparent,stroke:#888,stroke-width:1px
   classDef uncreated fill:transparent,stroke:#888,stroke-width:1px,stroke-dasharray:5 4
-  class r_unset uncreated
   style r_unset stroke-width:2px
 ```
-
-Dashed outlines mark repositories that have not been created.
 
 No dependency edges recorded: [deployment](#repo-deployment).
 
@@ -146,8 +141,6 @@ No dependency edges recorded: [deployment](#repo-deployment).
 - `agent-kit` → `modules`: checked copy under .claude/ at a recorded full commit, verified by CI against its lock
 - `tooling` → `.github`: small read-only CI and documentation-export callers at a reviewed merged full commit; source checks must pass before export, and automatic update propagation is not configured; read-only branch-policy caller at an immutable tooling commit; staging check adoption is being rolled out separately from release and deployment
 - `tooling` → `brand`: read-only branch-policy caller at an immutable tooling commit; staging check adoption is being rolled out separately from release and deployment
-- `brand` → `rendering`: @unset-sh/brand at an exact version
-- `tooling` → `rendering`: read-only branch-policy caller at an immutable tooling commit; staging check adoption is being rolled out separately from release and deployment
 - `lexicons` → `profile-recipes`: record and object schemas copied byte-for-byte at a pinned commit
 - `Undefined6799/unset` → `profile-recipes`: editor limits and consumer rendering behavior checked against a pinned app commit
 - `tooling` → `profile-recipes`: read-only branch-policy caller at an immutable tooling commit; staging check adoption is being rolled out separately from release and deployment
@@ -173,18 +166,18 @@ Expand a repository for its full scope, ownership, current licence and where oth
 <a name="unset"></a>
 <a name="repo-unset"></a>
 <details>
-<summary><strong>unset</strong> &nbsp;<code>Approved, waiting for setup</code></summary>
+<summary><strong>unset</strong> &nbsp;<code>Active</code></summary>
 
-`unset-sh/unset`
+[`unset-sh/unset`](https://github.com/unset-sh/unset)
 
-The product monorepo approved by Alex on 2026-11-24 (agent-kit org-0020). One Bun workspace holding apps/web, apps/api, apps/worker and packages/* (access, db, brand, rendering). web, backend, rendering and brand move in with their history and are archived only on Alex's word.
+The active product monorepo: applications, shared packages and deploy/ in one Bun workspace. Rendering is maintained in packages/rendering; deployment configuration is maintained in deploy/. The former rendering and deployment repositories are archived.
 
 **Owns**
 
 - apps/web: SvelteKit screens, SSR, web sessions and device-side integrations
 - apps/api: product operations, its Elysia API groups, Better Auth, migrations and AppView; also expired OAuth state housekeeping at startup and hourly UTC, the narrow exception accepted by Alex on 2026-11-27
-- apps/worker: every other background job (indexer, authorization sync), one entry and database role per job
-- packages/access: the OpenFGA model, its tests and the may() port; packages/db, brand (still published) and rendering
+- Background processes and their runtime wiring within the product workspace
+- packages/authz: the OpenFGA model and may() port; shared packages include db, brand and rendering; brand is a private workspace package
 - packages/lexicons: a pinned copy of the sh.unset.* lexicons the apps read and the types and validators generated from it
 - Each app's image build, pushed to ghcr.io/unset-sh/staging/<app>
 - deploy/ (org-0023): each service's compose file and settings under services/<name>/, each environment's services, image digests and secret references under environments/<env>/, rollout order and recovery
@@ -221,7 +214,7 @@ The approved home for the complete web application, including messaging UI and w
 - Shared brand tokens and assets: [`unset-sh/brand`](https://github.com/unset-sh/brand)
 - Preview images and embeds drawn from data: [`unset-sh/rendering`](https://github.com/unset-sh/rendering)
 - Canonical protocol definitions: [`unset-sh/lexicons`](https://github.com/unset-sh/lexicons)
-- Environment wiring and stack delivery: `unset-sh/unset`
+- Environment wiring and stack delivery: [`unset-sh/unset`](https://github.com/unset-sh/unset)
 
 **Current licence:** AGPL-3.0-only first-party work; foundation only, no application code imported
 
@@ -247,7 +240,7 @@ The approved product backend shared by web and future mobile clients. The reposi
 **Belongs elsewhere**
 
 - Web and messaging screens, browser sessions and device-side integrations: [`unset-sh/web`](https://github.com/unset-sh/web)
-- Environment topology, bucket provisioning, selected images and stack rollout: `unset-sh/unset`
+- Environment topology, bucket provisioning, selected images and stack rollout: [`unset-sh/unset`](https://github.com/unset-sh/unset)
 - PDS image packaging and customization: [`unset-sh/pds`](https://github.com/unset-sh/pds)
 - Canonical shared protocol definitions: [`unset-sh/lexicons`](https://github.com/unset-sh/lexicons)
 - Shared developer-tooling implementations: [`unset-sh/tooling`](https://github.com/unset-sh/tooling)
@@ -259,18 +252,15 @@ The approved product backend shared by web and future mobile clients. The reposi
 <a name="deployment"></a>
 <a name="repo-deployment"></a>
 <details>
-<summary><strong>deployment</strong> &nbsp;<code>Active</code></summary>
+<summary><strong>deployment</strong> &nbsp;<code>Archived</code></summary>
 
 [`unset-sh/deployment`](https://github.com/unset-sh/deployment)
 
-Its job moved into unset-sh/unset as deploy/ (agent-kit org-0023, accepted 2026-11-25), started clean with nothing imported. This repository stays as it is until Alex archives it; its open pull requests are closed, not merged.
+Archived by Alex on 2026-12-17. Current deployment definitions live in unset/deploy, which started independently rather than importing this stack. The retired local-stack and TLS helpers, RustFS branch and unmerged Rosetta documentation remain historical reference, not current operating instructions.
 
 **Belongs elsewhere**
 
-- Application code, AppView/indexer behavior and database migration definitions: [`unset-sh/backend`](https://github.com/unset-sh/backend)
-- Web code and web image builds: [`unset-sh/web`](https://github.com/unset-sh/web)
-- Maintained PDS image builds and customization: [`unset-sh/pds`](https://github.com/unset-sh/pds)
-- Reusable CI and deployment execution mechanisms: [`unset-sh/tooling`](https://github.com/unset-sh/tooling)
+- Current service definitions, environment configuration and rollout guidance: unset: deploy/
 
 **Current licence:** AGPL-3.0-only first-party work; foundation only, no application code imported
 
@@ -297,7 +287,7 @@ The approved home for marketplace modules: small apps a member turns on or off, 
 - Loading a module, showing its screen and the marketplace screens: [`unset-sh/web`](https://github.com/unset-sh/web)
 - A member's on or off state and every write made for a module: [`unset-sh/backend`](https://github.com/unset-sh/backend)
 - The sh.unset.* record types: [`unset-sh/lexicons`](https://github.com/unset-sh/lexicons)
-- Serving module files and their domain: `unset-sh/unset`
+- Serving module files and their domain: [`unset-sh/unset`](https://github.com/unset-sh/unset)
 - Colours, fonts and icons: [`unset-sh/brand`](https://github.com/unset-sh/brand)
 
 **Current licence:** AGPL-3.0-only first-party work; foundation only. The licence for the contract, the starter module and outside developers' modules is not set
@@ -346,7 +336,7 @@ The home for unset.sh's PDS image and everything that customises the PDS: the bu
 
 **Belongs elsewhere**
 
-- PDS runtime topology, volumes and deployed image selection: `unset-sh/unset`
+- PDS runtime topology, volumes and deployed image selection: [`unset-sh/unset`](https://github.com/unset-sh/unset)
 - The privileged pds-admin process and application integration: [`unset-sh/backend`](https://github.com/unset-sh/backend)
 - Shared colours, fonts and the mark: [`unset-sh/brand`](https://github.com/unset-sh/brand)
 
@@ -386,23 +376,15 @@ The editable visual contract for unset.sh. Ships static CSS, JSON, fonts, mark a
 <a name="rendering"></a>
 <a name="repo-rendering"></a>
 <details>
-<summary><strong>rendering</strong> &nbsp;<code>Active</code></summary>
+<summary><strong>rendering</strong> &nbsp;<code>Archived</code></summary>
 
 [`unset-sh/rendering`](https://github.com/unset-sh/rendering)
 
-Templates and the one rendering path for preview images and embeds, with a gallery of hard cases. Ships @unset-sh/rendering on GitHub Packages; no running service.
-
-**Owns**
-
-- Templates for profile, post and article previews, one owner per template
-- Rendering supplied data into images and embeds
-- The gallery of hard cases each template must survive
+Archived by Alex on 2026-12-17 after comparison with unset/packages/rendering. Source, tests (relocated to src/), gallery fixtures and documentation are represented in the monorepo. This repository preserves the former standalone history; it no longer owns active product work.
 
 **Belongs elsewhere**
 
-- Deciding what to show: data, visibility, URLs, caching, removal: [`unset-sh/backend`](https://github.com/unset-sh/backend) (after the application migration; currently the read-only source app)
-- Colours, fonts and the mark: [`unset-sh/brand`](https://github.com/unset-sh/brand)
-- A server or a queue that renders on request: [`unset-sh/backend`](https://github.com/unset-sh/backend) (after the application migration; currently the read-only source app)
+- Maintained preview rendering, templates, gallery and tests: unset: packages/rendering
 
 **Current licence:** AGPL-3.0-only; third-party dependencies retain their own licences
 
