@@ -67,24 +67,6 @@
 </tbody>
 </table>
 
-## Look and feel
-
-<table>
-<tbody>
-<tr>
-<td width="880" valign="top">
-<h3><picture><img src="./icons/palette.svg" width="24" height="24" alt=""></picture> &nbsp;<a href="https://github.com/unset-sh/brand"><strong>brand</strong></a></h3>
-<p>Visual contract, assets and brand guide.</p>
-</td>
-</tr>
-<tr>
-<td width="100%" valign="bottom">
-<a href="https://github.com/unset-sh/brand/blob/main/README.md">Documentation</a> &nbsp;·&nbsp; <code>@unset-sh/brand</code>
-</td>
-</tr>
-</tbody>
-</table>
-
 ## Records and recipes
 
 <table>
@@ -119,20 +101,6 @@
 <tr>
 <td width="50%" valign="bottom">
 <a href="https://github.com/unset-sh/.github/blob/main/MAP.md">Organisation map</a>
-</td>
-</tr>
-</tbody>
-<tbody>
-<tr>
-<td width="440" valign="top">
-<h3><picture><img src="./icons/book.svg" width="24" height="24" alt=""></picture><br><a href="https://github.com/unset-sh/docs"><strong>docs</strong></a></h3>
-<p>Organisation docs and learning guides.</p>
-</td>
-<td width="440" rowspan="2"></td>
-</tr>
-<tr>
-<td width="50%" valign="bottom">
-<a href="https://docs.unset.sh">docs.unset.sh</a>
 </td>
 </tr>
 </tbody>
