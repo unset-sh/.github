@@ -67,7 +67,7 @@ test("dispatch checks preserve required names, prove committed freshness, and ne
   const docs = read(".github/workflows/docs-export.yml");
   assert.match(docs, /^ {2}check:\n/m);
   assert.match(docs, /uses: unset-sh\/tooling\/\.github\/workflows\/ci-check.yml@7cd2e8c3d284cd9bb90c54f336adc0834b515d97/);
-  assert.match(docs, /^ {2}export:\n {4}needs: check/m);
+  assert.doesNotMatch(docs, /^ {2}export:/m);
 });
 
 test("actual caller expressions fail closed for missing inputs or a failed proof while preserving ordinary events", () => {
@@ -105,22 +105,4 @@ test("source changes are regenerated before validation without committing derive
   assert.match(checks, /bun run map\n\s+bun run check/);
   const docs = read(".github/workflows/docs-export.yml");
   assert.ok(docs.includes("'bun run map && bun run check' || 'exit 1'"));
-});
-
-test("documentation export follows the check result despite the optional verifier being skipped", () => {
-  const expression = field(job(read(".github/workflows/docs-export.yml"), "export"), "if");
-  assert.ok(expression, "export needs an explicit condition to override the skipped ancestor");
-  assert.match(expression, /always\(\)/);
-  for (const event of ["pull_request", "push", "workflow_dispatch"]) {
-    assert.equal(evaluate(expression, { event, proof: "skipped", check: "success" }), true);
-    for (const check of ["failure", "cancelled", "skipped"]) {
-      assert.equal(evaluate(expression, { event, proof: "skipped", check }), false);
-    }
-    assert.equal(evaluate(expression, { event, check: "success", cancelled: true }), false);
-  }
-  const generated = { event: "workflow_dispatch", ref: `refs/heads/automation/map-${"a".repeat(40)}` };
-  assert.equal(evaluate(expression, { ...generated, proof: "success", check: "success" }), true);
-  for (const proof of ["failure", "cancelled", "skipped"]) {
-    assert.equal(evaluate(expression, { ...generated, proof, check: "failure" }), false);
-  }
 });
