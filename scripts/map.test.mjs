@@ -96,8 +96,8 @@ test("the dependency view preserves edge direction and conditional explanations"
   for (const r of real.repos) for (const use of r.uses) {
     assert.ok(text.includes(`\`${use.repo}\` → \`${repoKey(real, r)}\`: ${use.how}`));
   }
-  assert.ok(text.includes("r_brand --> r_web"));
-  assert.ok(!text.includes("r_web --> r_brand"));
+  assert.ok(text.includes("r_tooling --> r_unset"));
+  assert.ok(!text.includes("r_unset --> r_tooling"));
   assert.ok(text.includes("including planned and conditional work"));
   const connected = new Set(real.repos.flatMap((r) => r.uses.flatMap((use) => [repoKey(real, r), use.repo])));
   const standalone = real.repos.filter((r) => !connected.has(repoKey(real, r))).map((r) => `[${repoKey(real, r)}](#repo-${repoKey(real, r).toLowerCase().replace("/", "-")})`);
