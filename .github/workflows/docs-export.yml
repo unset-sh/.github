@@ -1,5 +1,7 @@
 name: docs-export
 
+# Retains the historical filename and required check identity for map dispatch callers.
+
 on:
   pull_request:
     types: [opened, synchronize, reopened, edited, ready_for_review]
@@ -47,9 +49,3 @@ jobs:
     with:
       install: false
       command: ${{ (github.event_name != 'workflow_dispatch' || (!startsWith(github.ref, 'refs/heads/automation/map-') && inputs.pull-request == '' && inputs.expected-head == '' && inputs.expected-base == '') || needs.verify-generated.result == 'success') && 'bun run map && bun run check' || 'exit 1' }}
-  export:
-    needs: check
-    if: always() && !cancelled() && needs.check.result == 'success'
-    uses: unset-sh/tooling/.github/workflows/automation-docs-export.yml@7cd2e8c3d284cd9bb90c54f336adc0834b515d97
-    permissions:
-      contents: read
