@@ -447,6 +447,49 @@
       "icon": "photo"
     },
     {
+      "name": "fleckwork",
+      "status": "active",
+      "visibility": "public",
+      "group": "look",
+      "description": "Turn images into coloured Unicode Braille art, entirely in your browser.",
+      "tagline": "Local pictures, woven into Braille character art.",
+      "summary": "A standalone browser tool for creating Unicode Braille character art from local pictures. Conversion, font calibration and exports run on the device without an Unset application service.",
+      "owns": [
+        "The Braille image conversion algorithm and its reference fixtures",
+        "Browser font calibration, local image decoding, the editor and PNG, SVG and text exports",
+        "Its static build, checks and GitHub Pages delivery"
+      ],
+      "notHere": [
+        {
+          "what": "Unset's social application, accounts and stored pictures",
+          "where": "unset"
+        },
+        {
+          "what": "Shared preview-image templates and embeds",
+          "where": "unset: packages/rendering"
+        }
+      ],
+      "uses": [
+        {
+          "repo": "tooling",
+          "how": "the read-only branch-policy caller at a reviewed full commit"
+        },
+        {
+          "repo": "agent-kit",
+          "how": "the kit copy pinned at 8badf12d9c37fdb745efb4a018aaddde421848d3 and its CI integrity check"
+        }
+      ],
+      "licence": {
+        "spdx": "AGPL-3.0",
+        "current": "AGPL-3.0-only first-party work; third-party dependencies retain their licences",
+        "followsRule": true
+      },
+      "icon": "photo",
+      "links": {
+        "site": "https://unset-sh.github.io/fleckwork/"
+      }
+    },
+    {
       "name": "profile-recipes",
       "status": "active",
       "group": "records",
