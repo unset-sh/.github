@@ -473,10 +473,6 @@
         {
           "repo": "tooling",
           "how": "the read-only branch-policy caller at a reviewed full commit"
-        },
-        {
-          "repo": "agent-kit",
-          "how": "the kit copy pinned at 8badf12d9c37fdb745efb4a018aaddde421848d3 and its CI integrity check"
         }
       ],
       "licence": {
