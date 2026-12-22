@@ -1,113 +1,69 @@
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/unset-sh/.github/main/profile/readme-banner-phone-dark.png">
-    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/unset-sh/.github/main/profile/readme-banner-phone-light.png">
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/unset-sh/.github/main/profile/readme-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/unset-sh/.github/main/profile/readme-banner-light.svg">
-    <img src="https://raw.githubusercontent.com/unset-sh/.github/main/profile/readme-banner-phone-dark.png" width="100%" alt="unset.sh: your identity and profile on the AT Protocol. Open source, self-hosted, private by design.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./readme-banner-phone-dark.png">
+    <source media="(max-width: 600px)" srcset="./readme-banner-phone-light.png">
+    <source media="(prefers-color-scheme: dark)" srcset="./readme-banner-dark.png">
+    <img src="./readme-banner-light.png" width="100%" alt="unset.sh">
   </picture>
+</p>
+
+<h3 align="center">Privacy and ownership, made easy.</h3>
+
+<p align="center">
+  Create your own page, share posts and send encrypted messages.<br>
+  Take your identity with you on the AT Protocol.
 </p>
 
 <p align="center">
   <a href="https://unset.sh"><strong>Website</strong></a> &nbsp;·&nbsp;
-  <a href="https://docs.unset.sh"><strong>Docs</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/unset-sh/.github/blob/main/MAP.md"><strong>Organisation map</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/unset-sh/.github/blob/main/CONTRIBUTING.md"><strong>Contributing</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/unset-sh/.github/blob/main/SUPPORT.md"><strong>Help</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/unset-sh/.github/blob/main/SECURITY.md"><strong>Security</strong></a>
-</p>
-
-<p align="center">
-  An AT Protocol identity and profile app, built privacy first with a small core that is easy to audit.<br>
-  <br><code>IN DEVELOPMENT</code> &nbsp;<sub>Not yet open to members.</sub>
+  <a href="https://github.com/unset-sh/unset"><strong>Source</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/unset-sh/unset/blob/HEAD/docs/README.md"><strong>Docs</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/unset-sh/unset/blob/HEAD/docs/roadmap.md"><strong>Roadmap</strong></a>
+  <br><sub>In development &nbsp;·&nbsp; <a href="https://github.com/unset-sh/unset/blob/HEAD/docs/current-status.md">What works today</a></sub>
 </p>
 
 <!-- org-map:start (generated from repos.json; edit that, then run npm run map) -->
 
-## The product
+## Side projects
 
 <table>
-<tbody>
 <tr>
-<td width="440" valign="top">
-<h3><picture><img src="./icons/stack-2.svg" width="24" height="24" alt=""></picture><br><a href="https://github.com/unset-sh/unset"><strong>unset</strong></a></h3>
-<p>The Unset product: web, server, worker and shared packages in one workspace.</p>
+<td width="50%" align="center" valign="top">
+<p><a href="https://github.com/unset-sh/fleckwork"><img src="./art/fleckwork.svg" alt="" width="100%"><br><strong>fleckwork</strong></a><br><code>TypeScript</code></p>
+<p>Turn your photos into dot art.</p>
 </td>
-<td width="440" valign="top">
-<h3><picture><img src="./icons/world.svg" width="24" height="24" alt=""></picture><br><a href="https://github.com/unset-sh/web"><strong>web</strong></a></h3>
-<p>The complete SvelteKit web client.</p>
+<td width="50%" align="center" valign="top">
+<p><a href="https://github.com/unset-sh/undercar"><img src="./art/undercar.svg" alt="" width="100%"><br><strong>undercar</strong></a><br><code>Rust</code></p>
+<p>Local Git search for coding agents.</p>
 </td>
 </tr>
-</tbody>
-<tbody>
 <tr>
-<td width="440" valign="top">
-<h3><picture><img src="./icons/stack-2.svg" width="24" height="24" alt=""></picture><br><a href="https://github.com/unset-sh/backend"><strong>backend</strong></a></h3>
-<p>Product capabilities, AppView and server adapters.</p>
+<td align="center" valign="bottom">
+<a href="https://unset-sh.github.io/fleckwork/">Try it online&nbsp;↗</a>
 </td>
-<td width="440" valign="top">
-<h3><a href="https://github.com/unset-sh/modules"><strong>modules</strong></a></h3>
-<p>Small apps members turn on or off.</p>
+<td align="center" valign="bottom">
+<a href="https://github.com/unset-sh/undercar#search-a-local-git-snapshot">Rust example&nbsp;↗</a>
 </td>
 </tr>
-</tbody>
-<tbody>
-<tr>
-<td width="440" valign="top">
-<h3><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/unset-sh/brand/8c998a2990ae477daf5ac1636028f6cbf379577b/logo/unset-mark-platinum.svg"><img src="https://raw.githubusercontent.com/unset-sh/brand/8c998a2990ae477daf5ac1636028f6cbf379577b/logo/unset-mark-onyx.svg" width="60" alt=""></picture><br><a href="https://github.com/Undefined6799/unset"><strong>Undefined6799/unset</strong></a></h3>
-<p>Your identity and profile on the AT Protocol.</p>
-</td>
-<td width="440" rowspan="2"></td>
-</tr>
-<tr>
-<td width="50%" valign="bottom">
-<a href="https://unset.sh">unset.sh</a>
-</td>
-</tr>
-</tbody>
 </table>
 
-## Records and recipes
+## Repositories
 
-<table>
-<tbody>
-<tr>
-<td width="440" valign="top">
-<h3><picture><img src="./icons/layout.svg" width="24" height="24" alt=""></picture><br><a href="https://github.com/unset-sh/profile-recipes"><strong>profile-recipes</strong></a></h3>
-<p>Profile layouts for AI-assisted setup.</p>
-</td>
-<td width="440" valign="top">
-<h3><picture><img src="./icons/file-code.svg" width="24" height="24" alt=""></picture><br><a href="https://github.com/unset-sh/lexicons"><strong>lexicons</strong></a></h3>
-<p>Shared sh.unset.* record schemas.</p>
-</td>
-</tr>
-</tbody>
-</table>
+<p><picture><img src="./icons/stack-2.svg" width="24" height="24" alt=""></picture> &nbsp;<a href="https://github.com/unset-sh/unset"><strong>unset</strong></a> &nbsp; Web app, API and background workers.</p>
 
-## Building unset.sh
+<p><picture><img src="./icons/layout.svg" width="24" height="24" alt=""></picture> &nbsp;<a href="https://github.com/unset-sh/profile-recipes"><strong>profile-recipes</strong></a> &nbsp; Ready-made layouts for personal pages.</p>
 
-<table>
-<tbody>
-<tr>
-<td width="440" valign="top">
-<h3><picture><img src="./icons/users.svg" width="24" height="24" alt=""></picture><br><a href="https://github.com/unset-sh/.github"><strong>.github</strong></a></h3>
-<p>Organisation profile, map and community defaults.</p>
-</td>
-<td width="440" valign="top" rowspan="2">
-<h3><picture><img src="./icons/terminal-2.svg" width="24" height="24" alt=""></picture><br><a href="https://github.com/unset-sh/tooling"><strong>tooling</strong></a></h3>
-<p>Shared developer tooling and reusable workflows.</p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="bottom">
-<a href="https://github.com/unset-sh/.github/blob/main/MAP.md">Organisation map</a>
-</td>
-</tr>
-</tbody>
-</table>
+<p><picture><img src="./icons/users.svg" width="24" height="24" alt=""></picture> &nbsp;<a href="https://github.com/unset-sh/.github"><strong>.github</strong></a> &nbsp; Community guidelines and support. &nbsp; <a href="https://github.com/unset-sh/.github/blob/main/MAP.md">Organisation map</a></p>
+
+<p><picture><img src="./icons/terminal-2.svg" width="24" height="24" alt=""></picture> &nbsp;<a href="https://github.com/unset-sh/tooling"><strong>tooling</strong></a> &nbsp; Shared build, test and release workflows.</p>
 
 ---
 
-<sub>Repository boundaries, dependencies and licences: <a href="https://github.com/unset-sh/.github/blob/main/MAP.md">organisation map</a>. <a href="https://github.com/unset-sh/.github/blob/main/CONTRIBUTING.md">How to contribute</a>.</sub>
+<p align="center"><sub>
+  <a href="https://github.com/unset-sh/.github/blob/main/CONTRIBUTING.md">Contributing</a> &nbsp;·&nbsp;
+  <a href="https://github.com/unset-sh/.github/blob/main/SUPPORT.md">Support</a> &nbsp;·&nbsp;
+  <a href="https://github.com/unset-sh/.github/blob/main/SECURITY.md">Security</a> &nbsp;·&nbsp;
+  <a href="https://github.com/unset-sh/.github/blob/main/ACCESSIBILITY.md">Accessibility</a>
+</sub></p>
 
 <!-- org-map:end -->
