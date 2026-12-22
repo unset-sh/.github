@@ -16,9 +16,9 @@ in [`unset-sh/tooling`](https://github.com/unset-sh/tooling).
 | [`.github/pull_request_template.md`](.github/pull_request_template.md) | General organisation PR template |
 | [`.github/VULNERABILITY_REPORT.yml`](.github/VULNERABILITY_REPORT.yml) | Private report form where reporting is enabled |
 | [`workflow-templates/`](workflow-templates/) | GitHub picker templates calling reviewed tooling revisions |
-| [`.github/workflows/`](.github/workflows/) | This repository's metadata checks and documentation caller |
+| [`.github/workflows/`](.github/workflows/) | Repository validation and map publication |
 | [`scripts/`](scripts/) | Local map generation, drift comparison and their tests |
-| [`docs/site/`](docs/site/_index.md) | Maintained human documentation, exported to `unset-sh/docs:github/` |
+| [`docs/site/`](docs/site/_index.md) | Guides to community defaults, workflows and the repository map |
 | [`docs/claude-md.md`](docs/claude-md.md) | The ownership section for repository instructions |
 
 ## Organisation defaults
@@ -38,9 +38,7 @@ Edit picker templates directly in `workflow-templates/`; they are small onboardi
 Replace `APPROVED_COMMIT_SHA` with a real reviewed tooling release before installing a template. The first tooling
 release remains pending. See [Use the workflow templates](docs/site/workflow-templates.md).
 
-The documentation caller uses an exact reviewed tooling commit as a bootstrap dependency while no release exists.
-It only checks and packages content with read access. Automatic pin updates, merging and downstream delivery are
-separate work; this move does not enable them or remove release approvals.
+The workflow in [docs-export.yml](.github/workflows/docs-export.yml) keeps its historical name for required checks. It runs repository validation only.
 
 ## Change the map
 
@@ -68,9 +66,8 @@ with the workflow's token and are reported as unchecked.
 
 ## Documentation
 
-Human guidance belongs in `docs/site/`, follows the organisation documentation standard and exports to the
-`github/` section in `unset-sh/docs`. The organisation site is live; [docs PR #2](https://github.com/unset-sh/docs/pull/2) records the initial
-import of this section. [Export organisation documentation](docs/site/export-docs.md)
-explains the caller and its output. Tooling maintains its own workflow contracts under its own `docs/site/`.
+Read the [organisation guides](docs/site/_index.md) here on GitHub. The separate documentation site has retired.
+For product setup, see the [Unset docs](https://github.com/unset-sh/unset/blob/HEAD/docs/README.md).
+For shared workflows, see the [tooling guide](https://github.com/unset-sh/tooling/blob/main/docs/_index.md).
 
 AI plans, notes and supporting artifacts live in `unset-sh/agent-kit` under `notes/` and `artifacts/`.

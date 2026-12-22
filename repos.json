@@ -22,6 +22,28 @@
       "blurb": "Documentation, shared code, and the rules every repository follows."
     }
   ],
+  "profileHighlights": [
+    {
+      "name": "fleckwork",
+      "title": "fleckwork",
+      "language": "TypeScript",
+      "icon": "photo",
+      "tagline": "Turn your photos into dot art.",
+      "action": "Try it online",
+      "url": "https://unset-sh.github.io/fleckwork/",
+      "illustration": "fleckwork"
+    },
+    {
+      "name": "undercar",
+      "title": "undercar",
+      "language": "Rust",
+      "icon": "robot",
+      "tagline": "Local Git search for coding agents.",
+      "action": "Rust example",
+      "url": "https://github.com/unset-sh/undercar#search-a-local-git-snapshot",
+      "illustration": "undercar"
+    }
+  ],
   "licenceRule": "Licence is set per repository (Alex, 2026-11-21). Product repositories are AGPL-3.0-only and take no outside code for now. Work meant to be copied stays permissive: the profile-recipes recipes are CC0-1.0 and the lexicon schemas are MIT, and those two take outside work with a DCO sign-off only. Third-party work keeps its own licence. There is no contributor agreement.",
   "repos": [
     {
@@ -29,7 +51,7 @@
       "status": "active",
       "visibility": "public",
       "group": "product",
-      "tagline": "The Unset product: web, server, worker and shared packages in one workspace.",
+      "tagline": "Web app, API and background workers.",
       "summary": "The active product monorepo: applications, shared packages and deploy/ in one Bun workspace. Rendering is maintained in packages/rendering; deployment configuration is maintained in deploy/. The former rendering and deployment repositories are archived.",
       "owns": [
         "apps/web: SvelteKit screens, SSR, web sessions and device-side integrations",
@@ -88,7 +110,6 @@
     {
       "name": "web",
       "status": "active",
-      "visibility": "public",
       "group": "product",
       "description": "The Unset SvelteKit web application and client integrations",
       "tagline": "The complete SvelteKit web client.",
@@ -144,12 +165,13 @@
         "followsRule": true
       },
       "icon": "world",
-      "links": {}
+      "links": {},
+      "hideFromProfile": true,
+      "publicLink": false
     },
     {
       "name": "backend",
       "status": "active",
-      "visibility": "public",
       "group": "product",
       "description": "Unset product APIs, domain operations, AppView and server integrations",
       "tagline": "Product capabilities, AppView and server adapters.",
@@ -207,7 +229,9 @@
         "followsRule": true
       },
       "icon": "stack-2",
-      "links": {}
+      "links": {},
+      "hideFromProfile": true,
+      "publicLink": false
     },
     {
       "name": "deployment",
@@ -236,7 +260,6 @@
     {
       "name": "modules",
       "status": "active",
-      "visibility": "public",
       "group": "product",
       "description": "Marketplace modules for unset.sh: the module contract, the reviewed modules and the list the marketplace reads.",
       "tagline": "Small apps members turn on or off.",
@@ -284,7 +307,9 @@
         "current": "AGPL-3.0-only first-party work; foundation only. The licence for the contract, the starter module and outside developers' modules is not set",
         "followsRule": true
       },
-      "links": {}
+      "links": {},
+      "hideFromProfile": true,
+      "publicLink": false
     },
     {
       "name": "unset",
@@ -293,9 +318,7 @@
       "group": "product",
       "tagline": "Your identity and profile on the AT Protocol.",
       "summary": "The existing application outside the organisation, retained read-only during the migration. Its implementation and regression evidence inform the new web, backend and deployment repositories; their creation does not mean the application has moved.",
-      "links": {
-        "site": "https://unset.sh"
-      },
+      "links": {},
       "owns": [
         "The current application implementation and its tests until each destination migration is verified",
         "Historical application decisions and recorded schema-import provenance",
@@ -329,15 +352,17 @@
         "current": "AGPL-3.0-only; the lexicon schemas are MIT (as the rule wants); shared/ is MIT under ADR 0012",
         "followsRule": false
       },
-      "icon": "unset-mark"
+      "icon": "unset-mark",
+      "hideFromProfile": true,
+      "publicLink": false
     },
     {
       "name": ".github",
       "status": "active",
       "group": "building",
       "description": "Organisation profile and community health files for unset.sh",
-      "tagline": "Organisation profile, map and community defaults.",
-      "summary": "The organisation's front page, repository map, community defaults and native starter workflow catalogue. Local map validation stays here, with small pinned read-only callers for shared checks and documentation export from tooling. Consumers retain their own workflow events, permissions and project commands.",
+      "tagline": "Community guidelines and support.",
+      "summary": "The organisation profile, repository map, community defaults and starter workflows. This repository validates the map and calls shared workflows in tooling.",
       "links": {
         "docs": "https://github.com/unset-sh/.github/blob/main/MAP.md"
       },
@@ -346,7 +371,7 @@
         "This map: repos.json, MAP.md and the daily check that compares them with GitHub",
         "Organisation community defaults: contribution, conduct, security, support and accessibility policies; public and private report forms and a general pull-request template",
         "Native starter workflow templates in workflow-templates/, local metadata validation and small callers with explicit events, permissions, inputs and reviewed tooling pins",
-        "Human guidance for organisation defaults and starter templates in docs/site/, plus a pointer to tooling's maintained publishing-key guide; exports use the reserved-name mapping docs:github/, with initial delivery tracked in docs pull request #2"
+        "Guides to organisation defaults, map publication and starter templates in docs/site/"
       ],
       "notHere": [
         {
@@ -369,7 +394,7 @@
       "uses": [
         {
           "repo": "tooling",
-          "how": "small read-only CI and documentation-export callers at a reviewed merged full commit; source checks must pass before export, and automatic update propagation is not configured; read-only branch-policy caller at an immutable tooling commit; staging check adoption is being rolled out separately from release and deployment"
+          "how": "Pinned workflows run repository checks, branch policy and map publication. The historical docs-export caller runs validation only."
         }
       ],
       "licence": {
@@ -385,13 +410,13 @@
       "visibility": "public",
       "group": "building",
       "description": "Shared developer tooling and GitHub Actions implementations for unset.sh",
-      "tagline": "Shared developer tooling and reusable workflows.",
+      "tagline": "Shared build, test and release workflows.",
       "summary": "Maintains shared CI, protected-release and documentation-export implementations, supporting scripts and tests. The initial implementation is merged through pull request #1 at version 0.0.0; the first release and broader consumer adoption remain pending. Consumers retain their own events, permissions, inputs, build and test logic, and immutable caller pins.",
       "owns": [
         "Shared CI, protected-release and documentation-export implementations, supporting scripts and tests; Pages and deployment implementations have not been centralised yet",
         "Flat reusable entry points directly in .github/workflows/; shared sources under workflows/shared/ and repository-specific sources under workflows/<repository>/ organise the implementation without changing the native GitHub location",
         "Versioned tooling releases and the implementation of dependency-update proposals; automatic adoption requires explicit update PRs, checks, approvals, eligible auto-merge and downstream delivery, and is not configured yet. Owner release approvals remain required",
-        "Maintained human tooling guides and workflow contracts in docs/ for the docs:tooling/ section; initial delivery is tracked in docs pull request #5",
+        "Guides and workflow contracts maintained in docs/",
         "Read-only public workflow discovery, digest-bound descriptions and immutable reusable-call resolution for the documentation workflow catalogue; shared refresh orchestration for registered map generators"
       ],
       "notHere": [
@@ -451,13 +476,13 @@
       "status": "active",
       "group": "records",
       "description": "Ready-made profile layouts for unset.sh, with recipes an AI can follow to build yours.",
-      "tagline": "Profile layouts for AI-assisted setup.",
+      "tagline": "Ready-made layouts for personal pages.",
       "summary": "Persona profile layouts (recipes) with a guide an AI assistant follows to build someone's profile, plus sample records checked against the lexicons.",
       "owns": [
         "Recipes: recipe.json, GUIDE.md, sample records, assets and preview per persona",
         "AGENTS.md: the rules an assistant follows when applying a recipe",
         "The validator that checks recipes against a vendored lexicon snapshot and editor limits",
-        "Human documentation in docs/ and its source-owned export into docs:profile-recipes/; automated publication verified through source 1e64c46 to docs commit 2b4099f"
+        "Recipe documentation maintained in docs/ alongside the examples"
       ],
       "notHere": [
         {
@@ -541,12 +566,12 @@
         "followsRule": true
       },
       "icon": "server",
-      "links": {}
+      "links": {},
+      "publicLink": false
     },
     {
       "name": "lexicons",
       "status": "active",
-      "visibility": "public",
       "group": "records",
       "description": "AT Protocol lexicons for unset.sh profiles, pages and cards, with reference documentation and examples",
       "tagline": "Shared sh.unset.* record schemas.",
@@ -577,7 +602,9 @@
         "followsRule": true
       },
       "icon": "file-code",
-      "links": {}
+      "links": {},
+      "hideFromProfile": true,
+      "publicLink": false
     },
     {
       "name": "agent-kit",
@@ -596,7 +623,7 @@
         "The CLAUDE.md and AGENTS.md templates",
         "Shared skills and subagents, the model and effort router text, and the sync script",
         "Experience reviews through the org-experience-review skill: seven perspectives as prompts inside the skill, not separate subagents",
-        "Its own human guides in docs/, exported to the docs site's agent-kit/ section; first export pending",
+        "Guides maintained in docs/",
         "Requester/provider procedures for missing brand resources, with requests tracked as brand issues; AGENTS.md entry-point templates route agents to the shared rules and skills"
       ],
       "notHere": [
@@ -614,7 +641,7 @@
         },
         {
           "what": "Another repository's maintained human documentation",
-          "where": "the source repository's docs/; exported to docs for publication"
+          "where": "the source repository's docs/"
         },
         {
           "what": "Shared CI, release, deployment and documentation-export implementations, supporting scripts and tests",

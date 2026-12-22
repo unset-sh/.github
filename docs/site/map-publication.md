@@ -13,6 +13,25 @@ before accepting the change. Once that source reaches main, the shared publisher
 PR into main for `MAP.md` and the marked navigation block in `profile/README.md`, then requests its required checks.
 A person reviews and merges it, and the committed organisation profile changes with that merge. The banner, introduction, links and other authored README text are preserved.
 
+## Update the public profile
+
+Edit the introduction, product links and banner above the markers in `profile/README.md`.
+The picture selects a light or dark PNG, with a separate crop for screens up to 600 pixels wide.
+Preview the README on the branch in both themes.
+
+The repository list follows the group order in the map. Each entry keeps its tagline and resource links together
+so they can wrap on narrow screens. Use `hideFromProfile` in `repos.json` to omit a destination that
+visitors cannot open. Set `publicLink` to `false` to keep an unavailable repository in the map as plain text.
+Use `visibility: "private"` only for confirmed private repositories. Both settings suppress public links. Run `bun run map`
+and check the result before submitting the change.
+
+To feature a public side project below the product, add its repository name, title, bundled icon,
+tagline, action and HTTPS URL to `profileHighlights` in `repos.json`. Set `language` to show a label below the project name.
+This only changes the profile.
+For optional artwork, set `illustration` to the repository name and add a theme-aware SVG with that name
+under `profile/art/`. The renderer places up to two projects in each row.
+A matching repository in the map appears once, and its visibility and status take precedence.
+
 ## When updates run
 
 The caller runs on relevant main changes, hourly at minute 41, and through **Run workflow** on main in
@@ -89,7 +108,7 @@ The central verifier and dispatcher have separate tests for immutable Git proof 
 live generated-PR dispatch remains a separate adoption check; local tests are not deployment evidence.
 
 Alex maintains this guide with workflow changes and the repository's documentation review cycle. The
-[tooling publication reference](https://docs.unset.sh/tooling/organisation-map-publication/) describes the central
+[tooling publication reference](https://github.com/unset-sh/tooling/blob/main/docs/organisation-map-publication.md) describes the central
 job permissions, data bounds and source validation.
 
 The caller wiring was checked against [the map publisher](https://github.com/unset-sh/.github/blob/7806769ceb152ebac554ae0b24d2fbb910f9a01d/.github/workflows/map-publish.yml), [map checks](https://github.com/unset-sh/.github/blob/7806769ceb152ebac554ae0b24d2fbb910f9a01d/.github/workflows/org-map.yml), [documentation checks](https://github.com/unset-sh/.github/blob/7806769ceb152ebac554ae0b24d2fbb910f9a01d/.github/workflows/docs-export.yml), and [condition tests](https://github.com/unset-sh/.github/blob/7806769ceb152ebac554ae0b24d2fbb910f9a01d/scripts/map-publication.test.mjs). The callers use the [reviewed central implementation](https://github.com/unset-sh/tooling/tree/7cd2e8c3d284cd9bb90c54f336adc0834b515d97).
