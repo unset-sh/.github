@@ -11,9 +11,7 @@ params:
 > Retired: the documentation website and destination repository were deleted. The historical docs-export workflow now runs repository validation only; it no longer exports documentation. The instructions below describe the former pipeline.
 
 
-Use the pinned documentation caller to prepare this repository's public pages for a reviewed import into `unset-sh/docs`.
-The organisation website is live. [Docs PR #2](https://github.com/unset-sh/docs/pull/2) records the initial
-`github/` section import. Verify each subsequent import and deployment separately from its export artifact.
+The original import used the `github/` section of `unset-sh/docs`. For current guidance, see the [organisation guides](_index.md).
 
 ## Download the workflow artifact
 

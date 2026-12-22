@@ -109,5 +109,4 @@ history or another repository's own files.
 ## Source and publication
 
 The policies, forms and template are in [the checked source tree](https://github.com/unset-sh/.github/tree/9422ac99e93d1edd167912deae75f7eb0b9861ec).
-This explanation lives in `docs/site/` and is exported into `unset-sh/docs:github/` with its source revision and
-hashes. See [Export the public documentation](export-docs.md) for the separate import and publication steps.
+Read the current [organisation guides](_index.md) here on GitHub. The separate documentation site has retired.
