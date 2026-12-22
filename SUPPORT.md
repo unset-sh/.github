@@ -1,6 +1,6 @@
 # Getting help
 
-Start with the [documentation](https://docs.unset.sh/) and the affected repository's README. The
+Start with the [documentation](https://github.com/unset-sh/unset/blob/HEAD/docs/README.md) and the affected repository's README. The
 [organisation map](https://github.com/unset-sh/.github/blob/main/MAP.md) identifies which repository owns each part
 of unset.sh. A repository's own support instructions take precedence over this default.
 
