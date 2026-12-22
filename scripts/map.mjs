@@ -47,6 +47,25 @@ export function validate(map) {
   }
   if (typeof map.licenceRule !== "string" || map.licenceRule === "") errors.push("licenceRule must be a non-empty string");
   if (!Array.isArray(map.repos)) return [...errors, "repos must be an array"];
+  const featured = new Set();
+  if (!Array.isArray(map.profileHighlights ?? [])) return [...errors, "profileHighlights must be an array"];
+  for (const item of map.profileHighlights ?? []) {
+    if (!item || typeof item.name !== "string" || !/^[a-z0-9_.-]+$/.test(item.name) || featured.has(item.name)) {
+      errors.push("profile highlights need a unique repository name");
+      continue;
+    }
+    featured.add(item.name);
+    if (item.language !== undefined && (typeof item.language !== "string" || !item.language.trim())) {
+      errors.push("profile highlight language must be a non-empty string");
+    }
+    if (item.illustration !== undefined && item.illustration !== item.name) {
+      errors.push("profile highlight illustration must use its repository name");
+    }
+    if (!PROFILE_ICONS.has(item.icon) || ![item.title, item.tagline, item.action].every((s) => typeof s === "string" && s.trim()) ||
+        !URL.canParse(item.url) || new URL(item.url).protocol !== "https:") {
+      errors.push(`profile highlight ${item.name} needs a bundled icon, title, tagline, action and HTTPS URL`);
+    }
+  }
   const names = new Set();
   for (const repo of map.repos) {
     const at = `repo ${JSON.stringify(repoKey(map, repo))}`;
@@ -69,6 +88,7 @@ export function validate(map) {
       if (!["docs", "site", "package"].includes(key)) errors.push(`${at}: links.${key} is not docs, site or package`);
       else if (key !== "package" && !/^https:\/\//.test(value)) errors.push(`${at}: links.${key} must be an https URL`);
     }
+    if (repo.publicLink !== undefined && typeof repo.publicLink !== "boolean") errors.push(`${at}: publicLink must be true or false`);
     if (repo.hideFromProfile !== undefined && typeof repo.hideFromProfile !== "boolean") errors.push(`${at}: hideFromProfile must be true or false`);
     const licence = repo.licence;
     if (typeof licence?.current !== "string" || licence.current === "" || typeof licence.followsRule !== "boolean") {
@@ -114,9 +134,13 @@ function fullName(map, repo) {
   return `${repo.owner ?? map.org}/${repo.name}`;
 }
 
+function publicDestination(repo) {
+  return repo.publicLink !== false && (repo.visibility === undefined || repo.visibility === "public");
+}
+
 function link(map, repo) {
   const name = fullName(map, repo);
-  return NOT_CREATED.has(repo.status) ? `\`${name}\`` : `[\`${name}\`](https://github.com/${name})`;
+  return NOT_CREATED.has(repo.status) || !publicDestination(repo) ? `\`${name}\`` : `[\`${name}\`](https://github.com/${name})`;
 }
 
 // A "where" that names a repository in the map becomes a link; anything else is kept as written.
@@ -146,7 +170,7 @@ function mapDirectory(map, groups) {
     for (const group of groups.slice(i, i + 2)) {
       lines.push('<td width="440" valign="top">', `<h3>${escapeHtml(group.title)}</h3>`, "<p>");
       lines.push(group.repos.map((repo) => {
-        const status = repo.status === "pending" ? "Awaiting setup" : STATUSES[repo.status].split(",")[0];
+        const status = !publicDestination(repo) ? "No public link" : repo.status === "pending" ? "Awaiting setup" : STATUSES[repo.status].split(",")[0];
         return `<a href="#${escapeHtml(mapAnchor(map, repo))}"><strong>${escapeHtml(repoKey(map, repo))}</strong></a> &nbsp;<sub>${escapeHtml(status)}</sub>`;
       }).join("<br>\n"));
       lines.push("</p>", "</td>");
@@ -169,7 +193,7 @@ function mapRepository(map, repo) {
     "<details>",
     `<summary><strong>${escapeHtml(key)}</strong> &nbsp;<code>${escapeHtml(STATUSES[repo.status])}</code></summary>`,
     "",
-    link(map, repo),
+    publicDestination(repo) ? link(map, repo) : link(map, repo) + " · No public link",
     "",
     repo.summary,
   ];
@@ -200,7 +224,7 @@ export function renderMap(map) {
     "",
     `**${map.repos.length} repositories** &nbsp;·&nbsp; ${counts.join(" &nbsp;·&nbsp; ")}`,
     "",
-    "<sub>Active means the repository exists. It does not mean its product or integration is ready.</sub>",
+    "<sub>Statuses reflect the ownership records. Entries without a public link are kept for reference.</sub>",
     "",
     "## Repositories",
     "",
@@ -276,7 +300,7 @@ function profileIcon(name) {
     : "";
 }
 
-function profileCardParts(map, repo) {
+function profileEntry(map, repo) {
   const name = fullName(map, repo);
   const created = !NOT_CREATED.has(repo.status);
   const label = created
@@ -289,63 +313,76 @@ function profileCardParts(map, repo) {
   }
   if (repo.links?.site) links.push(`<a href="${escapeHtml(repo.links.site)}">${escapeHtml(new URL(repo.links.site).host)}</a>`);
   if (repo.links?.package) links.push(`<code>${escapeHtml(repo.links.package)}</code>`);
-  return {
-    title: label,
-    icon: profileIcon(repo.icon),
-    text: escapeHtml(repo.tagline ?? repo.description ?? repo.summary),
-    links: links.join(" &nbsp;·&nbsp; "),
-    status: created ? "" : escapeHtml(STATUSES[repo.status]),
-  };
-}
-
-function profileCards(map, repos, columns = 2) {
-  const cards = repos.map((repo) => profileCardParts(map, repo));
-  const hasFooter = cards.some((card) => card.links !== "");
-  const lines = ["<tbody>", "<tr>"];
-  for (const { title, icon, text, links, status } of cards) {
-    const span = hasFooter && !links ? ' rowspan="2"' : "";
-    const heading = icon ? `${icon}${columns === 2 ? "<br>" : " &nbsp;"}${title}` : title;
-    lines.push(`<td width="${880 / columns}" valign="top"${span}>`, `<h3>${heading}</h3>`, `<p>${text}</p>`);
-    if (status) lines.push(`<p><sub>${status}</sub></p>`);
-    lines.push("</td>");
-  }
-  if (cards.length < columns) lines.push(`<td width="440"${hasFooter ? ' rowspan="2"' : ""}></td>`);
-  lines.push("</tr>");
-  if (hasFooter) {
-    lines.push("<tr>");
-    for (const { links } of cards) {
-      if (links) lines.push(`<td width="${100 / columns}%" valign="bottom">`, links, "</td>");
-    }
-    lines.push("</tr>");
-  }
-  lines.push("</tbody>");
-  return lines;
+  const icon = profileIcon(repo.icon);
+  const status = created ? "" : ` <sub>(${escapeHtml(STATUSES[repo.status])})</sub>`;
+  const text = escapeHtml(repo.tagline ?? repo.description ?? repo.summary);
+  const resources = links.length ? ` &nbsp; ${links.join(" · ")}` : "";
+  return `<p>${icon ? icon + " &nbsp;" : ""}${label}${status} &nbsp; ${text}${resources}</p>`;
 }
 
 // Repositories the profile page shows: existing ones not hidden, and approved ones not created yet.
 export function profileRepos(map) {
-  return map.repos.filter((r) => r.status !== "archived" && r.status !== "proposed" && !r.hideFromProfile);
+  return map.repos.filter((r) => publicDestination(r) && r.status !== "archived" && r.status !== "proposed" && !r.hideFromProfile);
+}
+
+function projectCell(map, project, single) {
+  const language = project.language ? `<br><code>${escapeHtml(project.language)}</code>` : "";
+  const art = project.illustration
+    ? `<img src="./art/${project.illustration}.svg" alt="" width="100%">`
+    : profileIcon(project.icon);
+  return [
+    `<td width="${single ? 100 : 50}%" align="center" valign="top"${single ? ' colspan="2"' : ""}>`,
+    `<p><a href="https://github.com/${fullName(map, project)}">${art}<br><strong>${escapeHtml(project.title)}</strong></a>${language}</p>`,
+    `<p>${escapeHtml(project.tagline)}</p>`,
+    "</td>",
+  ];
 }
 
 export function renderProfileSection(map) {
-  const shown = profileRepos(map);
+  // Highlights can predate map registration. Respect the record once it exists.
+  const highlights = map.profileHighlights ?? [];
+  const featured = new Set(highlights.map((item) => item.name));
+  const shown = profileRepos(map).filter((r) => !featured.has(repoKey(map, r)));
+  const projects = highlights.filter((item) => {
+    const record = map.repos.find((r) => repoKey(map, r) === item.name);
+    return !record || (record.status === "active" && !record.hideFromProfile && publicDestination(record));
+  });
   const lines = [PROFILE_START, ""];
-  for (const group of map.groups) {
-    const repos = shown.filter((r) => r.group === group.id);
-    if (repos.length === 0) continue;
-    lines.push(`## ${group.title}`, "");
-    lines.push("<table>");
-    const columns = repos.length === 1 ? 1 : 2;
-    for (let i = 0; i < repos.length; i += 2) {
-      lines.push(...profileCards(map, repos.slice(i, i + 2), columns));
+  if (projects.length) {
+    lines.push("## Side projects", "", "<table>");
+    for (let i = 0; i < projects.length; i += 2) {
+      const pair = projects.slice(i, i + 2);
+      lines.push("<tr>");
+      for (const project of pair) lines.push(...projectCell(map, project, pair.length === 1));
+      // One shared row keeps both actions aligned when either description wraps.
+      lines.push("</tr>", "<tr>");
+      for (const project of pair) {
+        const span = pair.length === 1 ? ' colspan="2"' : "";
+        lines.push(
+          `<td align="center" valign="bottom"${span}>`,
+          `<a href="${escapeHtml(project.url)}">${escapeHtml(project.action)}&nbsp;↗</a>`,
+          "</td>",
+        );
+      }
+      lines.push("</tr>");
     }
     lines.push("</table>", "");
+  }
+  if (shown.length) {
+    lines.push("## Repositories", "");
+    for (const group of map.groups) {
+      for (const repo of shown.filter((r) => r.group === group.id)) lines.push(profileEntry(map, repo), "");
+    }
   }
   lines.push(
     "---",
     "",
-    `<sub>Repository boundaries, dependencies and licences: <a href="${MAP_URL}">organisation map</a>. ` +
-      `<a href="${ORG_URL}/.github/blob/main/CONTRIBUTING.md">How to contribute</a>.</sub>`,
+    '<p align="center"><sub>',
+    `  <a href="${ORG_URL}/.github/blob/main/CONTRIBUTING.md">Contributing</a> &nbsp;·&nbsp;`,
+    `  <a href="${ORG_URL}/.github/blob/main/SUPPORT.md">Support</a> &nbsp;·&nbsp;`,
+    `  <a href="${ORG_URL}/.github/blob/main/SECURITY.md">Security</a> &nbsp;·&nbsp;`,
+    `  <a href="${ORG_URL}/.github/blob/main/ACCESSIBILITY.md">Accessibility</a>`,
+    "</sub></p>",
     "",
     PROFILE_END,
   );

@@ -125,7 +125,7 @@ test("the profile section leaves out hidden and proposed repositories", () => {
   assert.ok(!section.includes("https://github.com/o/soon"));
 });
 
-test("the profile section pairs cards with aligned resource rows and escapes text", () => {
+test("profile entries keep their own links in reading order and escape text", () => {
   const section = renderProfileSection({
     org: "o",
     groups: [...G, { id: "empty", title: "Empty", blurb: "None." }],
@@ -134,10 +134,12 @@ test("the profile section pairs cards with aligned resource rows and escapes tex
   for (const name of ["brand", "b2", "c3"]) {
     assert.ok(section.includes(`<a href="https://github.com/o/${name}"><strong>${name}</strong></a>`));
   }
-  assert.equal(section.match(/<tr>/g).length, 3);
-  assert.ok(section.includes('<td width="440"></td>'));
-  assert.equal(section.match(/valign="bottom"/g).length, 1);
-  assert.ok(section.includes('<td width="440" valign="top" rowspan="2">'));
+  assert.doesNotMatch(section, /<table|<td|rowspan=/);
+  const entries = section.split("\n").filter((line) => line.startsWith("<p>"));
+  assert.equal(entries.length, 3);
+  assert.ok(entries[1].includes("<strong>b2</strong>"));
+  assert.ok(entries[1].includes("example.com") && entries[1].includes("@o/b2"));
+  assert.ok(!entries[0].includes("example.com") && !entries[2].includes("@o/b2"));
   assert.ok(!section.includes(">Code</a>"));
   assert.ok(section.includes("a &lt;b&gt; &amp; c"));
   assert.ok(section.includes('<a href="https://example.com">example.com</a>'));
@@ -186,10 +188,100 @@ test("the map lists the repositories whose licence does not follow the rule", ()
   assert.ok(!section.includes("#repo-ok"));
 });
 
-test("a group of one gets a full-width card without an empty neighbour", () => {
+test("a single repository needs only its heading and one entry", () => {
   const section = renderProfileSection({ org: "o", groups: G, repos: [repo()] });
-  assert.ok(section.includes('<a href="https://github.com/o/brand"><strong>brand</strong></a>'));
-  assert.ok(section.includes('<td width="880" valign="top">'));
-  assert.equal(section.match(/<td /g).length, 1);
-  assert.ok(section.includes('<p>d</p>'));
+  assert.ok(section.includes('## Repositories\n\n<p><a href="https://github.com/o/brand"><strong>brand</strong></a> &nbsp; d</p>'));
+  assert.doesNotMatch(section, /<table|<td/);
+});
+
+test("the profile selects a local banner for each width and colour scheme", async () => {
+  const readme = await readFile(new URL("../profile/README.md", import.meta.url), "utf8");
+  const picture = readme.split("<picture>")[1].split("</picture>")[0];
+  const sources = [...picture.matchAll(/<source media="([^"]+)" srcset="([^"]+)"/g)];
+  const fallback = picture.match(/<img src="([^"]+)"[^>]*alt="unset.sh"/)[1];
+  for (const width of [390, 600, 601, 1280]) {
+    for (const theme of ["dark", "light"]) {
+      const match = sources.find(([, media]) => media.split(" and ").every((condition) =>
+        condition === "(max-width: 600px)" ? width <= 600 : condition === "(prefers-color-scheme: " + theme + ")"));
+      const file = match?.[2] ?? fallback;
+      assert.equal(file, "./readme-banner-" + (width <= 600 ? "phone-" : "") + theme + ".png");
+      const data = await readFile(new URL("../profile/" + file, import.meta.url));
+      assert.equal(data.toString("ascii", 1, 4), "PNG");
+      assert.equal(data.readUInt32BE(16), 3840);
+      assert.equal(data.readUInt32BE(20), width <= 600 ? 2133 : 960);
+    }
+  }
+});
+
+test("side projects appear once even after registration and respect profile visibility", () => {
+  const project = real.profileHighlights[0];
+  const groups = [{ id: "product", title: "Product", blurb: "App" }, ...G];
+  const map = { org: "o", groups, repos: [], profileHighlights: [project] };
+  const link = 'href="https://github.com/o/' + project.name + '"';
+  assert.ok(renderProfileSection(map).includes(link));
+  const registered = repo({ name: project.name, visibility: "public" });
+  const render = (changes) => renderProfileSection({ ...map, repos: [{ ...registered, ...changes }] });
+  assert.equal(render({}).split(link).length - 1, 1);
+  for (const changes of [{ hideFromProfile: true }, { visibility: "private" }, { status: "archived" }]) {
+    assert.doesNotMatch(render(changes), /## Side projects/);
+    assert.ok(!render(changes).includes(link));
+  }
+});
+
+test("profile highlights reject duplicate names, untrusted icon paths and non-HTTPS actions", () => {
+  const project = real.profileHighlights[0];
+  for (const items of [[project, project], [{ ...project, icon: "../file" }], [{ ...project, url: "javascript:alert(1)" }]]) {
+    assert.match(validate({ ...real, profileHighlights: items }).join(), /profile highlight/);
+  }
+});
+
+test("illustrated projects keep actions in the same column on a shared bottom row", async () => {
+  const section = renderProfileSection(real);
+  const rows = section.match(/<tr>[\s\S]*?<\/tr>/g);
+  assert.equal(rows.length, 2 * Math.ceil(real.profileHighlights.length / 2));
+  for (const [i, project] of real.profileHighlights.entries()) {
+    const row = 2 * Math.floor(i / 2);
+    const cell = rows[row].split("</td>")[i % 2];
+    const action = rows[row + 1].split("</td>")[i % 2];
+    assert.ok(cell.includes('<strong>' + project.title + '</strong>'));
+    if (project.language) assert.ok(cell.includes("<code>" + project.language + "</code>"));
+    assert.ok(!cell.includes(project.url));
+    assert.ok(action.includes('align="center" valign="bottom"'));
+    assert.ok(action.includes('href="' + project.url + '"'));
+    if (!project.illustration) continue;
+    const file = "./art/" + project.name + ".svg";
+    const art = await readFile(new URL("../profile/" + file, import.meta.url), "utf8");
+    assert.match(art, /prefers-color-scheme:\s*dark/);
+    assert.ok(cell.includes('src="' + file + '"'));
+    assert.ok(cell.includes('alt="" width="100%"'));
+  }
+  const single = renderProfileSection({ ...real, profileHighlights: real.profileHighlights.slice(0, 1) });
+  assert.match(single, /<td width="100%"[^>]*colspan="2"/);
+  assert.match(single, /<td align="center" valign="bottom" colspan="2">/);
+  const invalid = { ...real.profileHighlights[0], language: " " };
+  assert.match(validate({ ...real, profileHighlights: [invalid] }).join(), /language/);
+  const bad = { ...real.profileHighlights[0], illustration: "../outside" };
+  assert.match(validate({ ...real, profileHighlights: [bad] }).join(), /illustration/);
+});
+
+test("unavailable destinations stay in the map without public links", () => {
+  for (const flags of [{ publicLink: false }, { visibility: "private" }]) {
+    const map = { org: "o", groups: G, repos: [repo(flags), repo({ name: "app", notHere: [{ what: "Art", where: "brand" }] })] };
+    const text = renderMap(map);
+    assert.ok(text.includes('href="#repo-brand"'));
+    assert.ok(text.includes("No public link"));
+    assert.ok(!text.includes("https://github.com/o/brand"));
+    assert.ok(!renderProfileSection(map).includes("https://github.com/o/brand"));
+  }
+});
+
+test("profile assets exist and visitor links avoid retired documentation destinations", async () => {
+  const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
+  for (const file of ["profile/README.md", "MAP.md", "README.md", "SUPPORT.md",
+    ".github/ISSUE_TEMPLATE/config.yml", ".github/ISSUE_TEMPLATE/question.yml"]) {
+    assert.doesNotMatch(await read(file), /https:\/\/(?:docs\.unset\.sh\b|github\.com\/unset-sh\/docs\b)/i, file);
+  }
+  for (const [, path] of (await read("profile/README.md")).matchAll(/(?:src|srcset)="\.\/([^"]+)"/g)) {
+    assert.ok((await readFile(new URL("../profile/" + path, import.meta.url))).length > 0, path);
+  }
 });
